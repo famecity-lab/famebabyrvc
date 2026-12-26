@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RVC STUDIO — Create Your Voice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --pink:#ff43ac;
+  --light:#ff9bd5;
+  --bg:#100811;
+  --panel:#1b101d;
+  --muted:#a58a9f;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:white;
+  font-family:Montserrat,sans-serif;
+  min-height:100vh;
+}
+
+button {font-family:inherit;cursor:pointer}
+
+.layout {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:245px;
+  padding:30px 20px;
+  background:#160c19;
+  border-right:1px solid #392039;
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:10;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:900;
+  color:#ff70c5;
+  letter-spacing:-1.5px;
+  margin-bottom:55px;
+}
+
+.logo span {color:white}
+
+.nav-title {
+  color:#8d7188;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin:20px 10px 12px;
+}
+
+.nav {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.nav button {
+  background:transparent;
+  border:0;
+  color:#c6afc0;
+  padding:14px;
+  text-align:left;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.nav button:hover,.nav button.active {
+  background:#362036;
+  color:#ff77c9;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  background:#29162a;
+  border:1px solid #563050;
+  padding:16px;
+  border-radius:15px;
+  font-size:12px;
+  color:#d5b9d1;
+  line-height:1.7;
+}
+
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:35px 48px 120px;
+  max-width:1700px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:35px;
+}
+
+.top-label {
+  color:#a98aa3;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+.profile {
+  background:#251627;
+  border:1px solid #55334f;
+  border-radius:30px;
+  padding:12px 19px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  min-height:340px;
+  border-radius:25px;
+  padding:55px;
+  background:
+  radial-gradient(ellipse at 85% 50%,#a82c79 0%,transparent 42%),
+  linear-gradient(115deg,#37102e,#160b20 75%);
+  border:1px solid #673057;
+  box-shadow:0 15px 70px #0005;
+}
+
+.hero:after {
+  content:"✧";
+  position:absolute;
+  right:12%;
+  top:15px;
+  font-size:260px;
+  color:#ffb3df;
+  opacity:.22;
+  text-shadow:0 0 50px #ff4db4;
+}
+
+.hero-tag {
+  display:inline-block;
+  color:#ff9bd5;
+  background:#ffffff12;
+  border:1px solid #ff8aca55;
+  padding:8px 13px;
+  border-radius:30px;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+  margin-bottom:22px;
+}
+
+.hero h1 {
+  font-size:clamp(35px,5vw,67px);
+  line-height:1.04;
+  font-weight:900;
+  letter-spacing:-3px;
+  position:relative;
+  z-index:1;
+}
+
+.hero h1 span {
+  color:#ff76c7;
+  text-shadow:0 0 35px #ff36a777;
+}
+
+.hero p {
+  margin-top:20px;
+  color:#d4b8ce;
+  font-size:14px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-actions {
+  display:flex;
+  gap:12px;
+  margin-top:30px;
+  position:relative;
+  z-index:2;
+}
+
+.primary,.secondary {
+  padding:15px 22px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.primary {
+  background:linear-gradient(100deg,#ff42aa,#d52c91);
+  color:white;
+  border:0;
+  box-shadow:0 5px 25px #ff42aa44;
+}
+
+.secondary {
+  color:white;
+  background:#ffffff0b;
+  border:1px solid #ffffff44;
+}
+
+.section {
+  margin-top:45px;
+}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.section-head h2 {
+  font-size:20px;
+  font-weight:800;
+}
+
+.section-head span {
+  color:#ff80c9;
+  font-size:11px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:25px;
+}
+
+.stat {
+  padding:20px;
+  background:#1b111e;
+  border:1px solid #38243a;
+  border-radius:16px;
+}
+
+.stat small {
+  color:#a88ba3;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.stat h3 {
+  font-size:27px;
+  margin-top:10px;
+}
+
+.models {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.model {
+  background:var(--panel);
+  border:1px solid #39243a;
+  border-radius:17px;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.model:hover {
+  transform:translateY(-5px);
+  border-color:#ff59b6;
+}
+
+.model-cover {
+  height:155px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:60px;
+  background:
+  radial-gradient(circle at 50% 50%,#9f3279,#351632 65%,#211024);
+}
+
+.model-info {padding:17px}
+
+.model-info h3 {
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.model-info p {
+  color:#a88ca4;
+  font-size:10px;
+}
+
+.status {
+  display:inline-block;
+  color:#ff91ce;
+  background:#ff56b522;
+  border-radius:20px;
+  padding:6px 9px;
+  font-size:9px;
+  margin-top:14px;
+  font-weight:800;
+}
+
+.empty {
+  border:1px dashed #65405f;
+  padding:38px;
+  border-radius:16px;
+  text-align:center;
+  color:#b79ab2;
+  grid-column:1/-1;
+  font-size:13px;
+}
+
+.player {
+  position:fixed;
+  bottom:0;
+  left:245px;
+  right:0;
+  background:#1b101fef;
+  backdrop-filter:blur(20px);
+  border-top:1px solid #603454;
+  min-height:85px;
+  padding:15px 30px;
+  display:flex;
+  align-items:center;
+  gap:22px;
+  z-index:20;
+}
+
+.disc {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:radial-gradient(circle,#ffb4dc 0 12%,#a42c79 14% 35%,#251021 37% 60%,#ff58b7 62%);
+  box-shadow:0 0 20px #ff42aa66;
+}
+
+.track {min-width:170px}
+.track b {font-size:12px}
+.track small {display:block;color:#a98ba4;font-size:10px;margin-top:5px}
+
+.player button {
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:23px;
+}
+
+.play {
+  background:#ff45ae!important;
+  width:43px;
+  height:43px;
+  border-radius:50%;
+}
+
+.progress {
+  flex:1;
+  height:4px;
+  background:#493047;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress div {
+  height:100%;
+  width:0%;
+  background:#ff65bd;
+}
+
+.player-note {
+  font-size:10px;
+  color:#b99cb5;
+}
+
+@media(max-width:900px) {
+  .sidebar {width:190px}
+  .main {margin-left:190px;width:calc(100% - 190px);padding:25px}
+  .player {left:190px}
+  .models {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px) {
+  .sidebar {width:65px;padding:20px 8px}
+  .logo {font-size:0;text-align:center;margin-bottom:35px}
+  .logo:after {content:"R";font-size:24px}
+  .nav-title,.nav button:not(.active),.sidebar-bottom {display:none}
+  .nav button {font-size:0;text-align:center;padding:15px 5px}
+  .nav button.active {font-size:0}
+  .nav button.active:after {content:"⌂";font-size:20px}
+  .main {margin-left:65px;width:calc(100% - 65px);padding:20px 13px 110px}
+  .hero {padding:28px 20px;min-height:290px}
+  .hero h1 {font-size:36px}
+  .stats {grid-template-columns:1fr}
+  .models {grid-template-columns:1fr}
+  .player {left:65px;padding:12px;gap:12px}
+  .player-note {display:none}
+  .track {min-width:0;flex:1}
+  .progress {display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">RVC <span>STUDIO</span>®</div>
+
+  <div class="nav-title">WORKSPACE</div>
+  <div class="nav">
+    <button class="active">⌂ &nbsp; Dashboard</button>
+    <button onclick="createModel()">＋ &nbsp; Create model</button>
+    <button onclick="showModels()">♧ &nbsp; My models</button>
+    <button onclick="alert('Раздел скоро появится')">♫ &nbsp; Voice converter</button>
+  </div>
+
+  <div class="nav-title">DISCOVER</div>
+  <div class="nav">
+    <button onclick="alert('Раздел скоро появится')">✧ &nbsp; Explore</button>
+    <button onclick="alert('Раздел скоро появится')">⚙ &nbsp; Settings</button>
+  </div>
+
+  <div class="sidebar-bottom">
+    ✦ RVC STUDIO PREMIUM<br>
+    Your voice deserves luxury.
+  </div>
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <div class="top-label">YOUR PERSONAL AI VOICE STUDIO</div>
+    <div class="profile">♡ &nbsp; MY ACCOUNT</div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-tag">✧ WELCOME TO RVC STUDIO</div>
+    <h1>YOUR VOICE.<br><span>YOUR RULES.</span></h1>
+    <p>Create, train and transform voices with your own RVC models.</p>
+    <div class="hero-actions">
+      <button class="primary" onclick="createModel()">＋ CREATE MODEL</button>
+      <button class="secondary" onclick="showModels()">MY COLLECTION</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <small>MY MODELS</small>
+      <h3 id="modelCount">0</h3>
+    </div>
+    <div class="stat">
+      <small>TRAINING</small>
+      <h3>0</h3>
+    </div>
+    <div class="stat">
+      <small>STUDIO STATUS</small>
+      <h3 style="color:#ff72c6;font-size:19px">ONLINE ✦</h3>
+    </div>
+  </div>
+
+  <section class="section" id="modelsSection">
+    <div class="section-head">
+      <h2>YOUR VOICE COLLECTION</h2>
+      <span>MY MODELS ♡</span>
+    </div>
+    <div class="models" id="models">
+      <div class="empty">
+        ✧<br><br>
+        Your collection is waiting for its first voice.<br><br>
+        <button class="primary" onclick="createModel()">CREATE YOUR FIRST MODEL</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="player">
+  <div class="disc"></div>
+  <div class="track">
+    <b>IKSYENA — FIRE EYE</b>
+    <small>RVC STUDIO SOUNDTRACK</small>
+  </div>
+  <button onclick="togglePlay()" class="play" id="playButton">▶</button>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="player-note">BACKGROUND PLAYER</div>
+</div>
+
+<audio id="music" preload="none"></audio>
+
+<script>
+let playing = false;
+
+function togglePlay() {
+  const music = document.getElementById('music');
+  if (!music.src) {
+    alert('Сначала добавим аудиофайл FIRE EYE в проект.');
+    return;
+  }
+  if (playing) {
+    music.pause();
+  } else {
+    music.play().catch(() => alert('Нажми Play ещё раз.'));
+  }
+}
+
+const music = document.getElementById('music');
+
+music.addEventListener('play', () => {
+  playing = true;
+  document.getElementById('playButton').textContent = 'Ⅱ';
+});
+
+music.addEventListener('pause', () => {
+  playing = false;
+  document.getElementById('playButton').textContent = '▶';
+});
+
+music.addEventListener('timeupdate', () => {
+  if (music.duration) {
+    document.getElementById('progressBar').style.width =
+      (music.currentTime / music.duration * 100) + '%';
+  }
+});
+
+let models = [];
+
+function createModel() {
+  const name = prompt('Как назовём твою RVC-модель?');
+  if (!name || !name.trim()) return;
+
+  models.push({
+    name: name.trim(),
+    date: new Date().toLocaleDateString('ru-RU')
+  });
+
+  renderModels();
+}
+
+function showModels() {
+  document.getElementById('modelsSection').scrollIntoView({
+    behavior:'smooth'
+  });
+}
+
+function renderModels() {
+  document.getElementById('modelCount').textContent = models.length;
+
+  const container = document.getElementById('models');
+  container.innerHTML = '';
+
+  models.forEach(model => {
+    const card = document.createElement('div');
+    card.className = 'model';
+
+    const cover = document.createElement('div');
+    cover.className = 'model-cover';
+    cover.textContent = '💎';
+
+    const info = document.createElement('div');
+    info.className = 'model-info';
+
+    const title = document.createElement('h3');
+    title.textContent = model.name;
+
+    const date = document.createElement('p');
+    date.textContent = 'Created: ' + model.date;
+
+    const status = document.createElement('span');
+    status.className = 'status';
+    status.textContent = 'DRAFT';
+
+    info.append(title, date, status);
+    card.append(cover, info);
+    container.append(card);
+  });
+}
+</script>
+
+</body>
+</html>
